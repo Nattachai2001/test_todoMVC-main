@@ -36,18 +36,21 @@ test.describe('ลบงาน', () => {
 
   }) => {
     const url = configuration.base.baseUrl;
-    const itemA = 'A';
-    const itemB = 'B';
+    const completedA = 'A';
+    const completedB = 'B';
+    const active = 'C';
 
     await inputPage.goto(url);
-    await inputPage.addMany([itemA, itemB]);
-    await listPage.setCompleted(itemA, true);
+    await inputPage.addMany([completedA, completedB, active]);
+    await listPage.setCompleted(completedA, true);
+    await listPage.setCompleted(completedB, true);
     await listPage.openFilter('Active');
     await listPage.clearCompletedItems();
     await listPage.openFilter('All');
 
-    await expect(listPage.titles).toHaveText([itemB]);
-    await listPage.expectAbsent(itemA);
+    await expect(listPage.titles).toHaveText([active]);
+    await listPage.expectAbsent(completedA);
+    await listPage.expectAbsent(completedB);
     await listPage.expectItemsLeft(1);
   });
 
