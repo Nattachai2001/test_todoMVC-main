@@ -1,0 +1,5 @@
+{
+  "base": {
+    "baseUrl": "https://demo.playwright.dev/todomvc/"
+  }
+}
