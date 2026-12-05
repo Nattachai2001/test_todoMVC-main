@@ -1,1 +1,38 @@
 # test_todoMVC
+
+เทส Playwright ของ [TodoMVC](https://demo.playwright.dev/todomvc/) มี 20 เคส เป็น smoke 6 เคส เคส smoke มีทั้ง `@smoke` และ `@regression` อีก 14 เคสมี `@regression` อย่างเดียว
+
+## installation
+
+ใช้ Node.js 20 แล้วติดตั้งจากโฟลเดอร์ `todoMVC_playwright`
+
+```bash
+cd todoMVC_playwright
+npm ci
+npx playwright install chromium
+```
+
+## Command to run test
+
+```bash
+npm test
+npm run test:headed 
+npm run test:smoke
+npm run test:regression
+```
+
+`npm test` รันทุกเคส
+`test:smoke` เลือกรันเคสที่มีแท้ก `@smoke` 6 เคส
+`test:regression` เลือกรันเคสที่มีแท้ก `@regression` 20 เคส
+`test:headed ` รันแบบเปิด browser 
+
+## Source
+
+ที่อยู่เริ่มต้นอยู่ใน `todoMVC_playwright/configuration/base.json` ทั้ง Playwright `baseURL` และทุกเคสเปิดหน้านี้ผ่าน `configuration.base.baseUrl`
+
+## Structure
+
+- `configuration` รวมค่าจากไฟล์ JSON ที่จุดประสงค์เป็น test data ซึ่งสามารถ scale ต่อเป็น users,product list, etc. ในอนาคตได้ถ้า project ขยาย
+- `test-fixture.ts` ส่ง `inputPage`, `listPage` และ `configuration` ให้แต่ละเคส
+- `elements` คือ page ของช่องกรอกและรายการงาน
+- `tests` แยกตาม Scenario คือเพิ่มงาน แก้ชื่อ สถานะงาน ลบงาน และคงข้อมูลหลังรีโหลด
