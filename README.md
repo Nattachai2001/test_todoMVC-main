@@ -4,10 +4,9 @@
 
 ## installation
 
-ใช้ Node.js 20 แล้วติดตั้งจากโฟลเดอร์ `todoMVC_playwright`
+ใช้ Node.js 20 แล้วเริ่มติดตั้งผ่านโฟลเดอร์ของ repository นี้
 
 ```bash
-cd todoMVC_playwright
 npm ci
 npx playwright install chromium
 ```
@@ -28,7 +27,9 @@ npm run test:regression
 
 ## Source
 
-ที่อยู่เริ่มต้นอยู่ใน `todoMVC_playwright/configuration/base.json` ทั้ง Playwright `baseURL` และทุกเคสเปิดหน้านี้ผ่าน `configuration.base.baseUrl`
+ที่อยู่หน้าเว็บเก็บที่ฟิลด์ `base.baseUrl` ใน `configuration/base.json`
+
+`playwright.config.ts` นำค่านี้ไปตั้งเป็น `baseURL` แต่ละเคสอ่านค่าเดียวกันจาก `configuration.base.baseUrl` แล้วส่งเข้า `goto`
 
 ## Structure
 
