@@ -1,7 +1,7 @@
 import { expect, test } from '../test-fixture';
 
 test.describe('สถานะงาน', () => {
-  test('E2E-05 ผู้ใช้ติ๊กงานว่าเสร็จแล้วเห็นงานใน Completed แทน Active @smoke', async ({
+  test('E2E-05 ผู้ใช้ติ๊กงานว่าเสร็จแล้วเห็นงานใน Completed แทน Active @smoke @regression', async ({
     inputPage,
     listPage,
     configuration

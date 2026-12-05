@@ -1,7 +1,7 @@
 import { expect, test } from '../test-fixture';
 
 test.describe('ลบงาน', () => {
-  test('E2E-10 ผู้ใช้ลบงาน Active แล้วไม่เห็นงานนั้นแม้รีโหลดหน้า @smoke', async ({
+  test('E2E-10 ผู้ใช้ลบงาน Active แล้วไม่เห็นงานนั้นแม้รีโหลดหน้า @smoke @regression', async ({
     page,
     inputPage,
     listPage,
@@ -29,7 +29,7 @@ test.describe('ลบงาน', () => {
     await listPage.expectItemsLeft(0);
   });
 
-  test('E2E-11 ผู้ใช้กด Clear completed แล้วเห็นเฉพาะงานที่ยังไม่เสร็จ @smoke', async ({
+  test('E2E-11 ผู้ใช้กด Clear completed แล้วเห็นเฉพาะงานที่ยังไม่เสร็จ @smoke @regression', async ({
     inputPage,
     listPage,
     configuration

@@ -1,7 +1,7 @@
 import { expect, test } from '../test-fixture';
 
 test.describe('เพิ่มงาน', () => {
-  test('E2E-01 ผู้ใช้เพิ่มงานแล้วเห็นงานใหม่ในรายการ @smoke', async ({
+  test('E2E-01 ผู้ใช้เพิ่มงานแล้วเห็นงานใหม่ในรายการ @smoke @regression', async ({
     inputPage,
     listPage,
     configuration

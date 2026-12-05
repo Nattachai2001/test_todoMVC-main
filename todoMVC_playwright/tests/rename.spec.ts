@@ -1,7 +1,7 @@
 import { expect, test } from '../test-fixture';
 
 test.describe('แก้ชื่อ', () => {
-  test('E2E-03 ผู้ใช้บันทึกชื่อด้วย Enter แล้วเห็นชื่อใหม่ @smoke', async ({
+  test('E2E-03 ผู้ใช้บันทึกชื่อด้วย Enter แล้วเห็นชื่อใหม่ @smoke @regression', async ({
     inputPage,
     listPage,
     configuration

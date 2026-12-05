@@ -1,7 +1,7 @@
 import { expect, test } from '../test-fixture';
 
 test.describe('คงข้อมูลหลังรีโหลด', () => {
-  test('E2E-08 ผู้ใช้รีโหลดหน้าแล้วเห็นชื่อ ลำดับ และสถานะงานเดิม @smoke', async ({
+  test('E2E-08 ผู้ใช้รีโหลดหน้าแล้วเห็นชื่อ ลำดับ และสถานะงานเดิม @smoke @regression', async ({
     page,
     inputPage,
     listPage,
