@@ -14,12 +14,14 @@ npx playwright install chromium
 ## Command to run test
 
 ```bash
+npm run typecheck
 npm test
 npm run test:headed 
 npm run test:smoke
 npm run test:regression
 ```
 
+`npm run typecheck` ตรวจ Type ด้วย `tsc --noEmit`
 `npm test` รันทุกเคส
 `test:smoke` เลือกรันเคสที่มีแท้ก `@smoke` 6 เคส
 `test:regression` เลือกรันเคสที่มีแท้ก `@regression` 20 เคส
@@ -29,7 +31,7 @@ npm run test:regression
 
 ที่อยู่หน้าเว็บเก็บที่ฟิลด์ `base.baseUrl` ใน `configuration/base.json`
 
-`playwright.config.ts` นำค่านี้ไปตั้งเป็น `baseURL` แต่ละเคสอ่านค่าเดียวกันจาก `configuration.base.baseUrl` แล้วส่งเข้า `goto`
+`playwright.config.ts` นำค่านี้ไปตั้งเป็น `baseURL` แต่ละเคสอ่านค่าเดียวกันจาก `configuration.base.baseUrl` แล้วส่งเข้า `goto`. Trace ถูกเก็บเมื่อเคสไม่ผ่าน (`retain-on-failure`)
 
 ## Structure
 

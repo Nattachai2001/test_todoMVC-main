@@ -6,7 +6,7 @@ test.describe('คงข้อมูลหลังรีโหลด', () => {
     inputPage,
     listPage,
     configuration
-
+    
   }) => {
     const url = configuration.base.baseUrl;
     const itemA = 'A';
@@ -21,12 +21,17 @@ test.describe('คงข้อมูลหลังรีโหลด', () => {
 
     await listPage.rename(itemA, editedA, 'enter');
     await listPage.setCompleted(itemB, true);
-    await page.reload();
 
-    await listPage.expectSelectedFilter('All');
-    await expect(listPage.titles).toHaveText([editedA, itemB]);
-    await listPage.expectChecked(editedA, false);
-    await listPage.expectChecked(itemB, true);
-    await listPage.expectItemsLeft(1);
+    const expectEditedList = async () => {
+      await listPage.expectSelectedFilter('All');
+      await expect(listPage.titles).toHaveText([editedA, itemB]);
+      await listPage.expectChecked(editedA, false);
+      await listPage.expectChecked(itemB, true);
+      await listPage.expectItemsLeft(1);
+    };
+
+    await expectEditedList();
+    await page.reload();
+    await expectEditedList();
   });
 });

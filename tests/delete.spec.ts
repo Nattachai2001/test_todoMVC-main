@@ -1,7 +1,7 @@
 import { expect, test } from '../test-fixture';
 
 test.describe('ลบงาน', () => {
-  test('E2E-10 ผู้ใช้ลบงาน Active แล้วไม่เห็นงานนั้นแม้รีโหลดหน้า @smoke @regression', async ({
+  test('E2E-10a ผู้ใช้ลบงาน Active แล้วไม่เห็นงานนั้นแม้รีโหลดหน้า @smoke @regression', async ({
     page,
     inputPage,
     listPage,
@@ -44,6 +44,11 @@ test.describe('ลบงาน', () => {
     await inputPage.addMany([completedA, completedB, active]);
     await listPage.setCompleted(completedA, true);
     await listPage.setCompleted(completedB, true);
+
+    await expect(listPage.titles).toHaveText([completedA, completedB, active]);
+    await listPage.expectChecked(completedA, true);
+    await listPage.expectChecked(completedB, true);
+
     await listPage.openFilter('Active');
     await listPage.clearCompletedItems();
     await listPage.openFilter('All');
@@ -74,7 +79,7 @@ test.describe('ลบงาน', () => {
     await listPage.expectCheckedAt(0, false);
   });
 
-  test('E2E-10 ผู้ใช้ลบงาน Completed แล้วไม่เห็นงานนั้นแม้รีโหลดหน้า @regression', async ({
+  test('E2E-10b ผู้ใช้ลบงาน Completed แล้วไม่เห็นงานนั้นแม้รีโหลดหน้า @regression', async ({
     page,
     inputPage,
     listPage,
@@ -107,7 +112,7 @@ test.describe('ลบงาน', () => {
     inputPage,
     listPage,
     configuration
-
+    
   }) => {
     const url = configuration.base.baseUrl;
     const item = 'A';

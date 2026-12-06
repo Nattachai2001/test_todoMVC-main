@@ -37,6 +37,7 @@ export class ListsPage extends BasePage {
 
   async openFilter(name: TodoFilter): Promise<void> {
     await this.filterLink(name).click();
+    await this.expectSelectedFilter(name);
   }
 
   async expectSelectedFilter(name: TodoFilter): Promise<void> {

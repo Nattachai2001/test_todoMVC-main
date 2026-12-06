@@ -19,7 +19,7 @@ test.describe('เพิ่มงาน', () => {
     await listPage.expectItemsLeft(1);
   });
 
-  test('E2E-02 ผู้ใช้ส่งชื่อว่างแล้วไม่มีงานเพิ่ม @regression', async ({
+  test('E2E-02a ผู้ใช้ส่งชื่อว่างแล้วไม่มีงานเพิ่ม @regression', async ({
     inputPage,
     listPage,
     configuration
@@ -37,7 +37,7 @@ test.describe('เพิ่มงาน', () => {
     await listPage.expectItemsLeft(1);
   });
 
-  test('E2E-02 ผู้ใช้ส่งชื่อที่มีแต่ช่องว่างแล้วไม่มีงานเพิ่ม @regression', async ({
+  test('E2E-02b ผู้ใช้ส่งชื่อที่มีแต่ช่องว่างแล้วไม่มีงานเพิ่ม @regression', async ({
     inputPage,
     listPage,
     configuration
@@ -59,7 +59,7 @@ test.describe('เพิ่มงาน', () => {
     inputPage,
     listPage,
     configuration
-
+    
   }) => {
     const url = configuration.base.baseUrl;
     const buyMilk = 'Buy milk';

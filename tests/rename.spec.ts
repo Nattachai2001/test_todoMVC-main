@@ -20,7 +20,7 @@ test.describe('แก้ชื่อ', () => {
     await listPage.expectNotEditing(renamed);
   });
 
-  test('E2E-12 ผู้ใช้ล้างชื่อแล้วกด Enter แล้วเห็นว่าเฉพาะงานที่แก้ถูกลบ @regression', async ({
+  test('E2E-12a ผู้ใช้ล้างชื่อแล้วกด Enter แล้วเห็นว่าเฉพาะงานที่แก้ถูกลบ @regression', async ({
     inputPage,
     listPage,
     configuration
@@ -39,7 +39,7 @@ test.describe('แก้ชื่อ', () => {
     await listPage.expectItemsLeft(1);
   });
 
-  test('E2E-12 ผู้ใช้ล้างชื่อแล้วคลิกนอกช่องแล้วเห็นว่าเฉพาะงานที่แก้ถูกลบ @regression', async ({
+  test('E2E-12b ผู้ใช้ล้างชื่อแล้วคลิกนอกช่องแล้วเห็นว่าเฉพาะงานที่แก้ถูกลบ @regression', async ({
     inputPage,
     listPage,
     configuration
@@ -100,7 +100,7 @@ test.describe('แก้ชื่อ', () => {
     inputPage,
     listPage,
     configuration
-
+    
   }) => {
     const url = configuration.base.baseUrl;
     const item = 'A';
